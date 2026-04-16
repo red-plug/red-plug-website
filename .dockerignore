@@ -1,0 +1,12 @@
+node_modules
+.output
+.nuxt
+.git
+.github
+README.md
+AGENT.md
+.env
+.env.*
+docker-compose.yml
+Dockerfile
+.dockerignore
