@@ -18,7 +18,7 @@ const showMessage = ref(false)
 
 
 const contact = () => {
-  window.open(`https://wa.me/523329156122?Estoy%20interesando%20en%20sus%20servicios`, '_blank')
+  window.open(`https://wa.me/523329156122?text=Estoy%20interesado%20en%20sus%20servicios`, '_blank')
 }
 
 onMounted(async () => {

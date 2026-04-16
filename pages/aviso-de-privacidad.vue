@@ -83,4 +83,10 @@
   </section>
 </template>
 <script setup lang="ts">
+useSeoMeta({
+  title: 'Red Plug | Aviso de Privacidad',
+  ogTitle: 'Red Plug | Aviso de Privacidad',
+  description: 'Consulta el aviso de privacidad de Red Plug. Conoce cómo protegemos y tratamos tus datos personales conforme a la LFPDPPP.',
+  ogDescription: 'Consulta el aviso de privacidad de Red Plug. Conoce cómo protegemos y tratamos tus datos personales conforme a la LFPDPPP.',
+})
 </script>

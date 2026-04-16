@@ -5,6 +5,7 @@
   <section id="projects" class="scroll-mt-24">
     <SectionProjects />
   </section>
+  <SectionStats />
   <section id="services" class="scroll-mt-24">
     <SectionServices />
   </section>

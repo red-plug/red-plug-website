@@ -1,5 +1,14 @@
 <template>
   <footer class="bg-gradient-to-b from-transparent to-primary-200 dark:to-primary-950">
+    <div class="container mx-auto pt-6 pb-2">
+      <div class="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-gray-600 dark:text-gray-400">
+        <span>10+ años de experiencia combinada</span>
+        <span class="hidden md:inline">·</span>
+        <span>5+ proyectos entregados</span>
+        <span class="hidden md:inline">·</span>
+        <span>Zapopan, Jalisco, México</span>
+      </div>
+    </div>
     <div class="py-4 md:py-6 container mx-auto">
       <div class="flex flex-col-reverse md:grid md:grid-cols-4 gap-1 sm:gap-x-4">
         <div class="col-span-1 md:col-span-2 px-4">
