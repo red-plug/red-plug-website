@@ -36,7 +36,7 @@
       <div
         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 md:gap-x-8 gap-x-4 gap-y-8 md:gap-y-4 mt-8 md:mt-0 px-8">
         <div v-for="entry in entries" class="relative group" :key="entry.path">
-          <img :src="entry.image" :alt="entry.title"
+          <NuxtImg :src="entry.image" :alt="entry.title" width="900" height="500"
             class="rounded-lg md:group-hover:scale-105 transition-transform duration-500 border" />
           <span class="block mt-3 w-0 group-hover:w-3/4 transition-all duration-500 h-0.5 bg-primary-500"></span>
           <NuxtLink :to="entry.path"
@@ -82,5 +82,36 @@ const { data: entries, status } = await useAsyncData('blog-entries-latest', () =
   .order('weight', 'DESC')
   .limit(4)
   .all())
+
+if (post.value) {
+  useHead({
+    script: [
+      {
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: post.value.title,
+          description: post.value.description,
+          image: `https://redplug.com.mx${post.value.image}`,
+          datePublished: post.value.publishedAt,
+          author: {
+            '@type': 'Person',
+            name: post.value.authorName,
+            url: post.value.authorUrl,
+          },
+          publisher: {
+            '@type': 'Organization',
+            name: 'Red Plug',
+            logo: {
+              '@type': 'ImageObject',
+              url: 'https://redplug.com.mx/logo/red-plug.svg',
+            },
+          },
+        }),
+      },
+    ],
+  })
+}
 
 </script>

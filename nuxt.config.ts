@@ -15,6 +15,12 @@ export default defineNuxtConfig({
         lang: 'es',
         class: 'scroll-smooth'
       },
+      meta: [
+        { property: 'og:locale', content: 'es_MX' },
+        { property: 'og:site_name', content: 'Red Plug' },
+        { property: 'og:type', content: 'website' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+      ],
       script: [
         {
           src: 'https://analytics.ahrefs.com/analytics.js',
@@ -62,6 +68,7 @@ export default defineNuxtConfig({
     '@nuxt/content',
     'nuxt-lodash',
     '@nuxtjs/robots',
+    '@nuxtjs/sitemap',
     '@nuxt/image',
   ],
   nitro: {
@@ -72,11 +79,13 @@ export default defineNuxtConfig({
         '/_ipx/s_900x500/images/blog/andres-lopez-portfolio/1.webp',
         '/_ipx/s_900x500/images/blog/red-plug-website/1.webp',
         '/_ipx/s_900x500/images/blog/ritmo-astral-website/1.webp',
+        '/_ipx/s_900x500/images/blog/fundas-monizz-ecommerce/1.webp',
         '/_ipx/s_1800x1000/images/blog/carlos-alfonso-stylist-portfolio/1.webp',
         '/_ipx/s_1800x1000/images/blog/red-plug-website-2/1.webp',
         '/_ipx/s_1800x1000/images/blog/andres-lopez-portfolio/1.webp',
         '/_ipx/s_1800x1000/images/blog/red-plug-website/1.webp',
         '/_ipx/s_1800x1000/images/blog/ritmo-astral-website/1.webp',
+        '/_ipx/s_1800x1000/images/blog/fundas-monizz-ecommerce/1.webp',
         '/a',
         '/f',
         '/g',
@@ -134,7 +143,7 @@ export default defineNuxtConfig({
   content: {
     build: {
       markdown: {
-        highlight: { 
+        highlight: {
           theme: {
             default: 'slack-ochin',
             dark: 'one-dark-pro',
@@ -160,8 +169,8 @@ export default defineNuxtConfig({
       apiBase: process.env.API_URL
     }
   },
-  site: { 
-    url: 'https://redplug.com.mx', 
-    name: 'Red Plug' 
+  site: {
+    url: 'https://redplug.com.mx',
+    name: 'Red Plug'
   },
 })

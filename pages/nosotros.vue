@@ -32,3 +32,12 @@
     </div>
   </section>
 </template>
+<script setup lang="ts">
+useSeoMeta({
+  title: 'Red Plug | Nosotros',
+  ogTitle: 'Red Plug | Nosotros',
+  description: 'Conoce al equipo detrás de Red Plug, una organización de desarrollo de software enfocada en crear soluciones digitales personalizadas y escalables desde Zapopan, Jalisco.',
+  ogDescription: 'Conoce al equipo detrás de Red Plug, una organización de desarrollo de software enfocada en crear soluciones digitales personalizadas y escalables desde Zapopan, Jalisco.',
+  ogImage: '/images/nosotros.webp',
+})
+</script>

@@ -25,7 +25,7 @@
                 ease: 'easeInOut',
               }" class="absolute inset-0 origin-bottom">
             <NuxtLink :to="presentationItem.url" class="absolute inset-0">
-              <NuxtImg :src="presentationItem.image" :alt="presentationItem.title" width="900" height="500" :draggable="false"
+              <NuxtImg :src="presentationItem.image" :alt="`Proyecto ${presentationItem.title} desarrollado por Red Plug`" width="900" height="500" :draggable="false"
                 class="size-full rounded-3xl object-cover object-center" />
             </NuxtLink>
           </Motion>
@@ -65,7 +65,7 @@
               {{ word }}&nbsp;
             </Motion>
           </Motion>
-          <div class="items-center justify-center my-6 hidden md:flex">
+          <div class="flex items-center justify-center my-6">
             <Button as="router-link" :to="props.presentation[active].url" class="text-surface-50" aria-label="Mostrar publicación">
               Ver más
             </Button>

@@ -7,7 +7,7 @@
             <div class="w-full py-8 px-4 bg-surface-0 dark:bg-surface-900 rounded-lg">
                 <div class="grid lg:grid-cols-4 sm:grid-cols-2 md:gap-x-8 gap-x-4 gap-y-8 md:gap-y-4 mt-8 md:mt-0" v-if="entries?.length">
                     <div v-for="entry in entries" class="relative group" :key="entry.id">
-                        <img :src="entry.image" :alt="entry.title" class="rounded-lg md:group-hover:scale-105 transition-transform duration-500 border" />
+                        <NuxtImg :src="entry.image" :alt="entry.title" width="900" height="500" class="rounded-lg md:group-hover:scale-105 transition-transform duration-500 border" />
                         <span class="block mt-3 w-0 group-hover:w-3/4 transition-all duration-500 h-0.5 bg-primary-500"></span>
                         <NuxtLink :to="entry.path" class="after:absolute after:top-0 after:right-0 after:bottom-0 after:left-0 after:z-[1] after:content-['']">
                             <h3 v-text="entry.title" class="mt-1 text-lg md:text-xl font-bold group-hover:text-primary transition-colors duration-500"></h3>
