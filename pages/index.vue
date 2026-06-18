@@ -2,7 +2,7 @@
   <section id="welcome" class="scroll-mt-24">
     <SectionWelcome />
   </section>
-  <section id="projects" class="scroll-mt-24">
+  <section id="projects" class="scroll-mt-24 overflow-x-hidden">
     <SectionProjects />
   </section>
   <section id="services" class="scroll-mt-24">
