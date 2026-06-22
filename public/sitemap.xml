@@ -2,31 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://redplug.com.mx/</loc>
-    <lastmod>2023-11-15</lastmod>
+    <lastmod>2026-06-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://redplug.com.mx/nosotros</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://redplug.com.mx/aviso-de-privacidad</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://redplug.com.mx/blog</loc>
-    <lastmod>2023-11-15</lastmod>
+    <lastmod>2026-06-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://redplug.com.mx/blog/carlos-alfonso-stylist-portfolio</loc>
-    <lastmod>2023-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://redplug.com.mx/blog/red-plug-website</loc>
-    <lastmod>2023-11-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://redplug.com.mx/blog/eloquent-unhydrated</loc>
-    <lastmod>2025-07-01</lastmod>
+    <loc>https://redplug.com.mx/blog/william-pinto-portfolio</loc>
+    <lastmod>2026-06-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -37,8 +37,38 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://redplug.com.mx/blog/william-pinto-portfolio</loc>
-    <lastmod>2026-06-18</lastmod>
+    <loc>https://redplug.com.mx/blog/ritmo-astral-website</loc>
+    <lastmod>2025-05-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://redplug.com.mx/blog/red-plug-website-2</loc>
+    <lastmod>2025-05-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://redplug.com.mx/blog/andres-lopez-portfolio</loc>
+    <lastmod>2025-04-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://redplug.com.mx/blog/eloquent-unhydrated</loc>
+    <lastmod>2025-07-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://redplug.com.mx/blog/carlos-alfonso-stylist-portfolio</loc>
+    <lastmod>2024-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://redplug.com.mx/blog/red-plug-website</loc>
+    <lastmod>2024-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

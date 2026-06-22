@@ -1,98 +1,115 @@
 # Red Plug Website — AGENTS.md
 
 ## Stack
-- **Nuxt 4** (latest) + Vue 3 Composition API (`<script setup lang="ts">`)
-- **TypeScript** strict mode, type checking enabled (`typescript.typeCheck: true`)
+- **Vue 3** + Vite + `vite-ssg` for the home page (`/`)
+- **VitePress** for static content: `/nosotros`, `/aviso-de-privacidad`, `/blog`, `/blog/:slug`
+- **TypeScript** strict mode (`vue-tsc --noEmit`)
 - **pnpm** — sole package manager; do not use npm or yarn
-- **Tailwind CSS** via `@nuxtjs/tailwindcss`, `tailwindcss-primeui`, `tailwindcss-animate`
-- **PrimeVue 4** (Aura theme → custom `red-plug` preset via `@primeuix/themes`), only whitelisted components used: `Button`, `Textarea`, `Drawer`, `Fluid`, `FloatLabel`, `Avatar`
-- **Nuxt Content v3** — uses `queryCollection()` API, **NOT** the v2 `queryContent()`/`useContent()`
-- **motion-v** for animations, **vue3-lottie** for Lottie (client-only plugin)
-- **@nuxt/icon** — heroicons only, whitelist in `nuxt.config.ts:icon.clientBundle.icons`
-- **@nuxt/image**, **@nuxt/fonts**, **@nuxtjs/color-mode** (class `.dark`), **@nuxtjs/robots**
+- **Tailwind CSS v4** via `@tailwindcss/vite` (shared between Vue and VitePress builds)
+- **PrimeVue 4** (custom `red-plug` preset in `themes/default.ts`), registered components: `Button`, `Textarea`, `Drawer`, `Fluid`, `FloatLabel`, `Avatar`, `ScrollTop`, `ImageCompare`
+- **@unhead/vue** for SEO meta in the Vue app (`useSeoMeta`)
+- **@iconify/vue** for icons (heroicons + cib collections bundled at build time)
+- **motion-v** for animations, **vue3-lottie** for Lottie (loaded as async component)
+- **@fontsource/raleway** + **@fontsource/sora** for fonts
 - **Jest** + `@vue/test-utils` for unit/component tests
 
 ## Commands
 | Command | What |
 |---|---|
-| `pnpm dev` | Dev server |
-| `pnpm build` | Prod build |
-| `pnpm generate` | Static site generation (SSG) |
-| `pnpm preview` | Preview SSG output |
-| `pnpm postinstall` | Auto-runs `nuxt prepare` |
+| `pnpm dev` | Vue dev server (home only) |
+| `pnpm dev:docs` | VitePress dev server (blog/static pages) |
+| `pnpm build` | Full production build: vite-ssg + vitepress + merge |
+| `pnpm preview` | Preview Vue SSG output |
 | `pnpm test` | Run Jest tests |
 | `pnpm test:watch` | Jest in watch mode |
 | `pnpm test:coverage` | Jest with coverage report |
-| `pnpm typecheck` | Run `nuxt typecheck` |
+| `pnpm typecheck` | Run `vue-tsc --noEmit` |
 
 ## CI
 - **`test.yml`** — runs on every push to `main` and on PRs: Jest, typecheck, build verification. Does not deploy.
 - **`deploy.yml`** — runs only when `test.yml` succeeds on `main` (or manually via `workflow_dispatch`). Builds and publishes to GitHub Pages.
 
-## Directory structure (Nuxt 4)
-Nuxt 4 uses `app/` as the default `srcDir`. The `~` alias points to `app/`.
-
+## Directory structure
 ```
 project root/
-├── app/                   ← source code (srcDir)
-│   ├── app.vue
-│   ├── assets/
+├── src/                    ← Vue 3 app source (home page only)
+│   ├── main.ts
+│   ├── App.vue
+│   ├── router/index.ts
+│   ├── layouts/DefaultLayout.vue
+│   ├── pages/Home.vue
 │   ├── components/
 │   ├── composables/
-│   ├── layouts/
-│   ├── pages/
-│   ├── plugins/
-│   └── utils/
-├── content/               ← Nuxt Content collections
-├── public/
-├── server/
-├── themes/                ← PrimeVue preset (imported in nuxt.config.ts)
-├── content.config.js
-├── nuxt.config.ts
-└── tailwind.config.ts
+│   ├── assets/css/tailwind.css
+│   ├── data/projects/      ← JSON project data
+│   └── data/team/          ← JSON team member data
+├── docs/                   ← VitePress source
+│   ├── .vitepress/
+│   │   ├── config.ts
+│   │   └── theme/          ← custom theme (Layout, BlogPostLayout, BlogIndexLayout)
+│   ├── blog/               ← blog posts (*.md) + posts.data.ts loader
+│   ├── nosotros.md
+│   └── aviso-de-privacidad.md
+├── public/                 ← static assets (images, fonts, robots.txt, sitemap.xml)
+│   ├── a/, f/, g/, w/      ← redirect pages for /?agent= links
+├── scripts/
+│   └── merge-dist.mjs      ← merges vite-ssg dist + vitepress dist
+├── tests/                  ← Jest tests (mirrors src/ structure)
+├── themes/default.ts       ← PrimeVue custom preset
+├── index.html              ← Vue app entry HTML
+├── vite.config.ts
+├── tailwind.config.ts
+└── jest.config.cjs
 ```
 
 ## Content
 
-Three collections defined in `content.config.js`:
-
-### `blog/*.md`
-Frontmatter fields: `title`, `description`, `image`, `tags[]`, `weight`, `publishedAt`, `authorName`, `authorUrl`, `authorImage`
-> Note: README example shows old frontmatter keys (`publishDate`, `authorLink`). Actual schema uses `publishedAt` and `authorUrl`.
+### Blog posts (`docs/blog/*.md`)
+Frontmatter fields: `title`, `description`, `image`, `tags[]`, `weight`, `publishedAt`, `authorName`, `authorUrl`, `authorImage`, `layout: blog-post`
 
 Blog images → `public/images/blog/<slug>/*.webp` (must be `.webp`)
 
-### `projects/*.json`
+### Projects (`src/data/projects/*.json`)
 Fields: `title`, `description`, `image`, `url`, `weight`
 
-### `team/*.json`
+Loaded at build time via `import.meta.glob` in `SectionProjects.vue`.
+
+### Team (`src/data/team/*.json`)
 Fields: `name`, `lastName`, `image`, `role`, `number?`, `email`, `linkedin`, `github`, `twitter?`, `portfolio?`, `calendly?`
 
 File names (`a.json`, `f.json`, `g.json`, `w.json`) correspond to `/?agent=a` etc.
 
 ## Routes
-- `/` — landing with welcome, projects, services, contact sections
-- `/blog` — blog index (ordered by `weight DESC`)
-- `/blog/:slug` — single post (redirects to `/blog` if not found)
-- `/nosotros` — about page
-- `/aviso-de-privacidad` — privacy notice
+- `/` — home (Vue SSG): welcome, projects, services, contact sections
+- `/blog` — blog index (VitePress, ordered by `weight DESC`)
+- `/blog/:slug` — single post (VitePress)
+- `/nosotros` — about page (VitePress)
+- `/aviso-de-privacidad` — privacy notice (VitePress)
 
-Redirects: `/a`, `/f`, `/g`, `/w` → `/?agent=a` etc. (triggers contact bubble for that team member)
+Redirects: `/a`, `/f`, `/g`, `/w` → `/?agent=a` etc. (static HTML in `public/{a,f,g,w}/index.html`)
+
+## Build pipeline
+
+```
+vite-ssg build → dist/index.html + assets
+vitepress build docs → docs/.vitepress/dist/
+scripts/merge-dist.mjs → dist/ (GitHub Pages)
+```
+
+The merge script copies VitePress output on top of the Vue SSG output, but never overwrites `index.html` (which belongs to the Vue app).
 
 ## Architecture notes
-- **Layout**: `app/layouts/default.vue` wraps all pages with header, footer, scroll-top, agent bubble
-- **AgentBubble**: reads `?agent=` query param, queries team collection, shows WhatsApp contact CTA
-- **Contact form**: opens WhatsApp `wa.me/523329156122` with message body
-- **Styling**: fonts — Raleway (sans/body), Sora (serif/titles). Custom CSS variables `--color-red-plug-{50-950}`. Dark mode via `.dark` class on `<html>`.
-- **PrimeVue CSS layers**: `tailwind-base, primevue, tailwind-utilities`
-- **Nitro prerender**: hardcoded routes list for `@nuxt/image` processed images (`_ipx/s_*`) and redirect routes
+- **Shared components**: `AppHeader`, `AppFooter`, `AppLogo` are in `src/components/` and imported from both the Vue app and the VitePress theme via an `@` alias pointing to `src/`.
+- **Dark mode**: `.dark` class on `<html>` — managed by `useColorScheme` composable (persists to `localStorage`).
+- **AgentBubble**: reads `?agent=` query param, loads `src/data/team/{agent}.json`, shows WhatsApp CTA.
+- **Contact form**: opens WhatsApp `wa.me/523329156122` with message body.
+- **Styling**: Raleway (sans/body), Sora (serif/titles). Custom CSS variables `--color-red-plug-{50-950}`. PrimeVue CSS layers: `tailwind-base, primevue, tailwind-utilities`.
+- **Navigation between builds**: links between the Vue home and VitePress pages use plain `<a href>` (full page load), not `<RouterLink>`.
 
 ## Agent skills
-Skills are stored in `.agents/skills/` and symlinked to `.claude/skills/` for Claude Code compatibility.
 
 | Skill | Path | When to use |
 |-------|------|-------------|
-| `nuxt` | `.agents/skills/nuxt/` | Any Nuxt app work, server routes, modules |
 | `vue-best-practices` | `.agents/skills/vue-best-practices/` | Any `.vue` file, composables, reactivity |
 | `javascript-typescript-jest` | `.agents/skills/javascript-typescript-jest/` | Writing or modifying tests |
 
@@ -101,6 +118,5 @@ Skills are stored in `.agents/skills/` and symlinked to `.claude/skills/` for Cl
 - Component style: PascalCase, single file components
 - Images: always `.webp` format
 - Blog: add yourself as author, set `weight` one higher than current max
-- Icons: only from the whitelist in `nuxt.config.ts` — if you need a new one, add it there
-- Tests: placed in `tests/` at project root, mirroring `app/` structure for components/composables/utils
-- Future: Nuxt 5 upgrade planned once stable (Nitro v3, Vite 8)
+- Icons: use `<Icon icon="heroicons:...">` from `@iconify/vue`; only heroicons and cib collections are bundled
+- Tests: placed in `tests/` at project root, mirroring `src/` structure

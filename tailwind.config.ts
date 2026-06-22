@@ -1,23 +1,20 @@
 import type { Config } from 'tailwindcss'
-import animate from "tailwindcss-animate"
-import { setupInspiraUI } from "@inspira-ui/plugins"
+import animate from 'tailwindcss-animate'
+import { setupInspiraUI } from '@inspira-ui/plugins'
 
 export default <Partial<Config>>{
   darkMode: ['selector', '.dark'],
   plugins: [require('tailwindcss-primeui'), animate, setupInspiraUI],
   content: [
-    "./components/**/*.{js,vue,ts}",
-    "./pages/**/*.{js,vue,ts}",
-    "./layouts/**/*.{js,vue,ts}",
-    "./plugins/**/*.{js,vue,ts}",
-    "./themes/**/*.{js,vue,ts}",
-    "./nuxt.config.{js,vue,ts}",
+    './src/**/*.{js,vue,ts}',
+    './docs/**/*.{js,vue,ts,md}',
+    './themes/**/*.{js,ts}',
   ],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Raleway'], //normal
-        serif: ['Sora'] //title
+        sans: ['Raleway', 'sans-serif'],
+        serif: ['Sora', 'serif'],
       },
       colors: {
         'red-plug': {
@@ -32,8 +29,8 @@ export default <Partial<Config>>{
           '800': 'rgb(var(--color-red-plug-800))',
           '900': 'rgb(var(--color-red-plug-900))',
           '950': 'rgb(var(--color-red-plug-950))',
-        } 
-      }
-    }
+        },
+      },
+    },
   },
 }
